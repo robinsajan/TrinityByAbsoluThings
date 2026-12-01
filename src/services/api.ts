@@ -1,6 +1,8 @@
 import { TrinityProduct } from '../types';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+import { resolveApiBaseUrl, readApiJson } from './apiResponse';
+
+const API_BASE_URL = resolveApiBaseUrl(import.meta.env.VITE_API_BASE_URL, import.meta.env.PROD);
 
 /**
  * Standard API Client adhering to Section 3 of technical_specification.md
@@ -20,7 +22,7 @@ export const fetchTrinityProducts = async (fallbackProducts: TrinityProduct[]): 
       return fallbackProducts;
     }
 
-    const data = await res.json();
+    const data = await readApiJson(res);
     if (Array.isArray(data)) {
       return data;
     }
@@ -57,7 +59,7 @@ export const submitTrinityOrder = async (orderPayload: {
       throw new Error(`Order submission failed with status ${res.status}`);
     }
 
-    return await res.json();
+    return await readApiJson(res);
   } catch (err) {
     console.log('Simulating offline fallback order for Trinity development prototype:', payload);
     return {
@@ -76,10 +78,10 @@ export const requestOtp = async (email: string) => {
     body: JSON.stringify({ email }),
   });
   if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
+    const data = await readApiJson(res).catch(() => ({}));
     throw new Error(data.error || 'Failed to request OTP');
   }
-  return await res.json();
+  return await readApiJson(res);
 };
 
 export const verifyOtp = async (email: string, code: string) => {
@@ -89,10 +91,10 @@ export const verifyOtp = async (email: string, code: string) => {
     body: JSON.stringify({ email, code }),
   });
   if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
+    const data = await readApiJson(res).catch(() => ({}));
     throw new Error(data.error || 'Invalid OTP');
   }
-  return await res.json();
+  return await readApiJson(res);
 };
 
 export const fetchTrinityOrders = async (token: string) => {
@@ -105,7 +107,7 @@ export const fetchTrinityOrders = async (token: string) => {
   if (!res.ok) {
     throw new Error('Failed to fetch orders');
   }
-  return await res.json();
+  return await readApiJson(res);
 };
 
 export const fetchServerCart = async (token: string) => {
@@ -116,7 +118,7 @@ export const fetchServerCart = async (token: string) => {
     },
   });
   if (!res.ok) return [];
-  return await res.json();
+  return await readApiJson(res);
 };
 
 export const addServerCart = async (token: string, productId: string, quantity: number, customData: any) => {
@@ -133,5 +135,5 @@ export const addServerCart = async (token: string, productId: string, quantity: 
     }),
   });
   if (!res.ok) throw new Error('Failed to save to remote cart');
-  return await res.json();
+  return await readApiJson(res);
 };
