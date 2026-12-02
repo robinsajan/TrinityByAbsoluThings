@@ -34,7 +34,7 @@ export const Hero: React.FC<HeroProps> = ({ onExplore }) => {
       <div className="container" style={{ position: 'relative', zIndex: 2, textAlign: 'center' }}>
         <div style={{ display: 'inline-flex', marginBottom: '1.25rem' }}>
           <span className="gold-badge" style={{ background: 'rgba(217, 119, 6, 0.2)', color: '#fde68a', borderColor: '#d97706' }}>
-            <Sparkles size={14} /> Sacred 3D Craftsmanship & Illumination
+            <Sparkles size={14} /> 3D Printed Christian Decor
           </span>
         </div>
 
@@ -49,7 +49,7 @@ export const Hero: React.FC<HeroProps> = ({ onExplore }) => {
             color: '#ffffff',
           }}
         >
-          Bring Sacred Grace to Your Space With <span className="gold-text">Faith-Infused Light</span>
+          3D Printed Pieces for <span className="gold-text">Your Home &amp; Faith</span>
         </h1>
 
         <p
@@ -62,8 +62,8 @@ export const Hero: React.FC<HeroProps> = ({ onExplore }) => {
             lineHeight: 1.7,
           }}
         >
-          Architectural LED crosses, personalized scripture plaques, and sacred desk devotionals.
-          Sculpted with micron-level 3D additive precision and customized with your beloved scriptures.
+          Discover crosses, scripture plaques, and Christian decor, all made with 3D printing.
+          Find a piece for your prayer space, a favourite corner, or a meaningful gift.
         </p>
 
         {/* CTA Buttons */}
@@ -92,7 +92,7 @@ export const Hero: React.FC<HeroProps> = ({ onExplore }) => {
             onMouseOver={(e) => (e.currentTarget.style.transform = 'translateY(-2px)')}
             onMouseOut={(e) => (e.currentTarget.style.transform = 'translateY(0)')}
           >
-            Explore Catalog
+            Shop the Collection
           </button>
         </div>
 
@@ -124,10 +124,10 @@ export const Hero: React.FC<HeroProps> = ({ onExplore }) => {
             </div>
             <div>
               <h4 style={{ fontSize: '0.95rem', fontWeight: 600, color: '#f8fafc', marginBottom: '4px' }}>
-                Laser-Sharp Relief
+                Christian Decor
               </h4>
               <p style={{ fontSize: '0.82rem', color: '#94a3b8', lineHeight: 1.4 }}>
-                0.08mm layer heights for tactile scripture lettering that endures generations.
+                Crosses and scripture-inspired pieces for your desk, shelf, or prayer space.
               </p>
             </div>
           </div>
@@ -150,10 +150,10 @@ export const Hero: React.FC<HeroProps> = ({ onExplore }) => {
             </div>
             <div>
               <h4 style={{ fontSize: '0.95rem', fontWeight: 600, color: '#f8fafc', marginBottom: '4px' }}>
-                Archival Bio-Resins
+                Made with 3D Printing
               </h4>
               <p style={{ fontSize: '0.82rem', color: '#94a3b8', lineHeight: 1.4 }}>
-                Silk Gold, Marble and Organic Wood PLA composite non-toxic filaments.
+                Explore original shapes and designs, brought to life through 3D printing.
               </p>
             </div>
           </div>
@@ -176,10 +176,10 @@ export const Hero: React.FC<HeroProps> = ({ onExplore }) => {
             </div>
             <div>
               <h4 style={{ fontSize: '0.95rem', fontWeight: 600, color: '#f8fafc', marginBottom: '4px' }}>
-                Personalized Devotion
+                Meaningful Gifts
               </h4>
               <p style={{ fontSize: '0.82rem', color: '#94a3b8', lineHeight: 1.4 }}>
-                Custom scripture verse, baptism dedication, or family name on every piece.
+                Choose a piece to mark a special occasion or share with someone you care about.
               </p>
             </div>
           </div>

@@ -13,7 +13,7 @@ export const Catalog: React.FC<CatalogProps> = ({ products, onAddToCart }) => {
     <section id="catalog" className="catalog-section"><div className="container">
       <div className="catalog-heading">
         <span className="gold-badge">The Trinity Collection</span>
-        <h2>Sacred Decor &amp; Illuminated Art</h2>
+        <h2>3D Printed Christian Decor</h2>
         <p>Discover pieces for your home, prayer space, and meaningful gifts.</p>
         <p className="product-category">{selected || 'All categories'}</p>
         <p aria-live="polite">{filtered.length} {filtered.length === 1 ? 'product' : 'products'}</p>
